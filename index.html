@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Vanishing Half — ISP Essay Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #f4efe4;
+    --paper-dim: #eae3d4;
+    --ink: #1c2130;
+    --ink-soft: #454c5e;
+    --bronze: #a3703b;
+    --bronze-deep: #7c5327;
+    --moss: #55655d;
+    --line: rgba(28,33,48,0.14);
+    --white-side: #fbf8f2;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  h1,h2,h3,.display{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .mono{
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  a{ color: inherit; }
+
+  /* ---------- Split-line signature (Mallard's dividing line) ---------- */
+  .splitline{
+    position: fixed;
+    top:0; bottom:0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--bronze) 15%, var(--bronze) 85%, transparent);
+    opacity: 0.35;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position: sticky;
+    top:0;
+    z-index: 20;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 28px;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .brand span{ color: var(--bronze-deep); font-style: italic; }
+  nav{ display:flex; gap: 6px; flex-wrap: wrap; }
+  nav button{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: none;
+    border: 1px solid transparent;
+    color: var(--ink-soft);
+    padding: 8px 14px;
+    border-radius: 3px;
+    cursor:pointer;
+    transition: all .2s ease;
+  }
+  nav button:hover{ border-color: var(--line); color: var(--ink); }
+  nav button.active{
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  main{ max-width: 980px; margin: 0 auto; padding: 0 28px 100px; position: relative; z-index: 2; }
+  section.page{ display:none; animation: fade .4s ease; }
+  section.page.active{ display:block; }
+  @keyframes fade{ from{ opacity:0; transform: translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- Home ---------- */
+  .hero{
+    padding: 72px 0 48px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 48px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--bronze-deep);
+    margin: 0 0 18px;
+  }
+  .hero h1{
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 1.05;
+    margin: 0 0 8px;
+  }
+  .hero h1 em{ font-style: italic; color: var(--bronze-deep); }
+  .hero .byline{
+    font-family:'Source Serif 4', serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin: 0 0 34px;
+    font-size: 1.05rem;
+  }
+  .thesis-block{
+    background: var(--white-side);
+    border-left: 3px solid var(--bronze);
+    padding: 26px 30px;
+    font-size: 1.08rem;
+    max-width: 700px;
+  }
+  .thesis-block .label{
+    display:block; margin-bottom: 10px;
+  }
+
+  .thesis-row{
+    display:flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .audio-btn{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 14px 20px;
+    border-radius: 30px;
+    cursor:pointer;
+    transition: background .2s ease, transform .2s ease;
+    flex-shrink: 0;
+  }
+  .audio-btn:hover{ background: var(--bronze-deep); transform: translateY(-2px); }
+  .audio-btn .audio-icon{ font-size: 0.9rem; line-height:1; }
+  .audio-btn .audio-label{ font-size: 0.68rem; letter-spacing: .1em; }
+
+  .video-block{
+    margin-top: 44px;
+    max-width: 700px;
+  }
+  .video-block video{
+    width: 100%;
+    display:block;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: #000;
+  }
+
+  .card-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .nav-card{
+    border: 1px solid var(--line);
+    padding: 22px;
+    border-radius: 4px;
+    cursor:pointer;
+    transition: transform .2s ease, border-color .2s ease;
+    background: var(--white-side);
+  }
+  .nav-card:hover{ transform: translateY(-3px); border-color: var(--bronze); }
+  .nav-card .mono{ font-size: 0.68rem; color: var(--bronze-deep); display:block; margin-bottom: 10px; }
+  .nav-card h3{ margin: 0 0 8px; font-size: 1.15rem; }
+  .nav-card p{ margin:0; font-size: 0.92rem; color: var(--ink-soft); }
+
+  .about-book{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 56px;
+    align-items: start;
+  }
+  .about-book h2{ font-size: 1.5rem; margin-top:0; }
+
+  /* ---------- Themes ---------- */
+  .page-head{ padding: 56px 0 30px; }
+  .page-head h2{ font-size: clamp(1.9rem, 3.6vw, 2.5rem); margin: 6px 0 12px; }
+  .page-head p.sub{ color: var(--ink-soft); max-width: 640px; margin:0; }
+
+  .theme-list{ display:flex; flex-direction: column; gap: 0; margin-top: 20px; }
+  .theme-row{
+    display:grid;
+    grid-template-columns: 180px 1fr;
+    gap: 30px;
+    padding: 30px 0;
+    border-top: 1px solid var(--line);
+  }
+  .theme-row:last-child{ border-bottom: 1px solid var(--line); }
+  .theme-num{
+    font-family:'Fraunces', serif;
+    font-size: 2.4rem;
+    color: var(--paper-dim);
+    -webkit-text-stroke: 1px var(--bronze);
+    line-height: 1;
+  }
+  .theme-row h3{ margin: 0 0 10px; font-size: 1.25rem; }
+  .theme-row p{ margin: 0; color: var(--ink-soft); }
+  .theme-row .term{
+    display:inline-block;
+    background: var(--paper-dim);
+    border-bottom: 2px solid var(--bronze);
+    padding: 1px 4px;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  /* ---------- Analysis ---------- */
+  .para-block{
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 26px;
+    overflow: hidden;
+    background: var(--white-side);
+  }
+  .para-head{
+    padding: 16px 24px;
+    background: var(--ink);
+    color: var(--paper);
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    cursor: pointer;
+  }
+  .para-head .mono{ color: var(--paper); opacity:.7; font-size: .66rem; }
+  .para-head h3{ color: var(--paper); margin:0; font-size: 1.05rem; font-weight: 500; font-family:'Fraunces',serif;}
+  .para-head .chev{ transition: transform .25s ease; font-family:'IBM Plex Mono',monospace; }
+  .para-block.open .para-head .chev{ transform: rotate(45deg); }
+  .para-body{
+    max-height: 0;
+    overflow:hidden;
+    transition: max-height .35s ease;
+  }
+  .para-block.open .para-body{ max-height: 2200px; }
+  .para-inner{ padding: 22px 24px 26px; }
+  .topic-sentence{
+    font-style: italic;
+    color: var(--bronze-deep);
+    margin: 0 0 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .evidence-list{ margin: 0 0 16px; padding-left: 20px; }
+  .evidence-list li{ margin-bottom: 10px; color: var(--ink-soft); font-size: 0.95rem; }
+  .evidence-list li b{ color: var(--ink); }
+  .concluding{
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    font-weight: 500;
+  }
+  .source-tag{
+    display:inline-block;
+    margin-top: 10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--moss);
+    background: rgba(85,101,93,0.1);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  /* ---------- Sources ---------- */
+  .works-cited{ margin-top: 20px; }
+  .citation{
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.98rem;
+    text-indent: -1.6em;
+    margin-left: 1.6em;
+  }
+  .citation:last-child{ border-bottom: 1px solid var(--line); }
+  .citation i{ font-style: italic; }
+
+  footer{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 30px 28px 60px;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  @media (max-width: 720px){
+    .card-grid{ grid-template-columns: 1fr; }
+    .about-book{ grid-template-columns: 1fr; }
+    .theme-row{ grid-template-columns: 1fr; gap: 8px; }
+    .splitline{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="splitline"></div>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">The Vanishing Half <span>— an ISP essay site</span></div>
+    <nav>
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="themes">Themes</button>
+      <button class="nav-btn" data-page="analysis">Essay Analysis</button>
+      <button class="nav-btn" data-page="sources">Sources</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ========== HOME ========== -->
+  <section class="page active" id="home">
+    <div class="hero">
+      <p class="eyebrow">Independent Study Project — Literary Essay</p>
+      <h1><em>The Vanishing Half</em><br>by Brit Bennett</h1>
+      <p class="byline">A postcolonial reading of Mallard, colorism, and the making of Stella Vignes</p>
+
+      <div class="thesis-row">
+        <div class="thesis-block">
+          <span class="label mono">Thesis</span>
+          From a postcolonial perspective, Brit Bennett's <i>The Vanishing Half</i> portrays Stella's escape from Mallard and her decision to pass as white as the inevitable result of the town's <span class="term">institutionalized racism</span>, revealing that her rejection of her Black identity is not a personal betrayal but a consequence of the racial hierarchy she was raised to internalize.
+        </div>
+
+        <button class="audio-btn" id="audioBtn" aria-label="Play narration">
+          <span class="audio-icon" id="audioIcon">&#9658;</span>
+          <span class="audio-label mono" id="audioLabel">Play audio</span>
+        </button>
+        <audio id="narrationAudio" src="NewSlide2D.m4a" preload="none"></audio>
+      </div>
+    </div>
+
+    <div class="video-block">
+      <span class="mono label">Presentation</span>
+      <h2 style="margin:8px 0 14px;">ENG4U Presentation</h2>
+      <video id="presentationVideo" controls preload="metadata" src="ENG4U_Presentation.mov">
+        Your browser can't play this video file directly — try downloading it instead.
+      </video>
+    </div>
+
+    <div class="about-book">
+      <div>
+        <h2>About the novel</h2>
+        <p><i>The Vanishing Half</i> follows twin sisters Stella and Desiree Vignes, who grow up in Mallard, a fictional Louisiana town founded on the idea that lighter skin equals higher status. As teenagers, the twins run away together — but Stella disappears into a new life, passing as a white woman, while Desiree eventually returns home. The novel follows both women, and eventually their daughters, across decades, tracing how the choices made in one generation ripple into the next.</p>
+      </div>
+      <div>
+        <h2>Why this angle</h2>
+        <p>This site walks through my ISP essay's <b>postcolonial</b> reading of the novel: the idea that Mallard's obsession with lightness isn't just a quirk of one town, but a leftover of colonial racial hierarchy that gets passed down, generation to generation, until characters like Stella are living out a script that was written for them long before they were born.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="nav-card" data-page="themes">
+        <span class="mono">01 · Explore</span>
+        <h3>Themes</h3>
+        <p>Institutionalized racism, the social construction of race, and colorism as the town's unspoken law.</p>
+      </div>
+      <div class="nav-card" data-page="analysis">
+        <span class="mono">02 · Read</span>
+        <h3>Essay Analysis</h3>
+        <p>The full paragraph-by-paragraph breakdown of my essay, with novel evidence and secondary sources.</p>
+      </div>
+      <div class="nav-card" data-page="sources">
+        <span class="mono">03 · Cite</span>
+        <h3>Sources</h3>
+        <p>Works Cited, MLA format — the novel plus two academic articles on colorism and passing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== THEMES ========== -->
+  <section class="page" id="themes">
+    <div class="page-head">
+      <p class="eyebrow">Reading Mallard</p>
+      <h2>Themes</h2>
+      <p class="sub">Four ideas that hold the essay together — each one builds on the last, from the town's founding down to Stella's final decision.</p>
+    </div>
+
+    <div class="theme-list">
+      <div class="theme-row">
+        <div class="theme-num">01</div>
+        <div>
+          <h3><span class="term">Institutionalized Racism</span></h3>
+          <p>Mallard is founded by Alphonse Decuir around a deliberate, generations-long plan: make every descendant lighter than the one before. Racism here isn't one person's prejudice — it's built into the town's foundation, its marriage expectations, and its social ladder before any character is even born.</p>
+        </div>
+      </div>
+      <div class="theme-row">
+        <div class="theme-num">02</div>
+        <div>
+          <h3><span class="term">Social Construction of Race</span></h3>
+          <p>Through daily microaggressions — comments on skin tone, expectations about who marries whom, even a mother insisting her daughter wear a hat — Stella and Desiree learn to measure their own worth by their lightness, long before either of them ever leaves Mallard.</p>
+        </div>
+      </div>
+      <div class="theme-row">
+        <div class="theme-num">03</div>
+        <div>
+          <h3>Colorism &amp; the <span class="term">Status Quo</span></h3>
+          <p>Mallard doesn't just tolerate colorism — it enforces it as a social law. The town punishes Desiree for marrying a dark-skinned man far more harshly than it ever judges Stella for disappearing into whiteness, exposing exactly what the town actually values.</p>
+        </div>
+      </div>
+      <div class="theme-row">
+        <div class="theme-num">04</div>
+        <div>
+          <h3>Passing as <span class="term">Survival</span>, Not Betrayal</h3>
+          <p>When Stella passes as white, she isn't rejecting the values Mallard raised her with — she's carrying them to their logical end point. Bennett frames this as the product of systemic <span class="term">subjugation and oppression</span>, not a personal moral failure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ANALYSIS ========== -->
+  <section class="page" id="analysis">
+    <div class="page-head">
+      <p class="eyebrow">The Essay, Paragraph by Paragraph</p>
+      <h2>Essay Analysis</h2>
+      <p class="sub">Click a paragraph to expand it — topic sentence, evidence, and the concluding link to the next idea. This is the actual structure of my essay outline.</p>
+    </div>
+
+    <!-- Paragraph 2 -->
+    <div class="para-block">
+      <div class="para-head">
+        <div>
+          <span class="mono">Paragraph 2</span><br>
+          <h3>Subtopic One — Mallard's Founding</h3>
+        </div>
+        <span class="chev">+</span>
+      </div>
+      <div class="para-body">
+        <div class="para-inner">
+          <p class="topic-sentence">To begin with, Mallard exists in the first place because its founder, Alphonse Decuir, designs the town around a deliberate plan to make his descendants lighter every generation, establishing institutionalized racism as the town's foundation rather than an accident of its history.</p>
+          <ul class="evidence-list">
+            <li><b>Novel evidence:</b> Decuir imagines his future descendants as "a more perfect Negro. Each generation lighter than the one before" (Bennett 10). Generations later, the narration states plainly that "In Mallard, nobody married dark" (Bennett 9).</li>
+            <li><b>Secondary source:</b> Morgado argues that Mallard's colorism reflects the historical legacy of slavery and colonialism, where lightness became a survival strategy passed down across generations (Morgado 79–83).</li>
+          </ul>
+          <span class="source-tag">Morgado — colonial legacy of lightness</span>
+          <p class="concluding">Therefore, because institutionalized racism is built into Mallard's foundation and not left up to individual choice, every person born there — including Stella — inherits this racial hierarchy as an established fact of life rather than something they ever consciously decide to believe.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paragraph 3 -->
+    <div class="para-block">
+      <div class="para-head">
+        <div>
+          <span class="mono">Paragraph 3</span><br>
+          <h3>Subtopic Two — Growing Up Inside the Hierarchy</h3>
+        </div>
+        <span class="chev">+</span>
+      </div>
+      <div class="para-body">
+        <div class="para-inner">
+          <p class="topic-sentence">Furthermore, because Mallard's hierarchy is inherited rather than chosen, Stella grows up learning that her worth and safety depend on her proximity to whiteness, internalizing the social construction of race long before she considers leaving town.</p>
+          <ul class="evidence-list">
+            <li><b>Novel evidence:</b> Desiree remembers "everyone's obsession with lightness," from men arguing over "whose wife was fairer" to her mother insisting she always wear a hat (Bennett 12).</li>
+            <li><b>Novel evidence:</b> The narrator imagines Decuir would have "marvelled" at the twins for their "creamy skin, hazel eyes, wavy hair" (Bennett 10–11).</li>
+            <li><b>Secondary source:</b> Adaha and Azon apply Frantz Fanon's concept of the psychological "mask" and W.E.B. Du Bois's "double consciousness" to Stella's experience (Adaha and Azon 104).</li>
+          </ul>
+          <span class="source-tag">Adaha &amp; Azon — Fanon's "mask" / Du Bois's "double consciousness"</span>
+          <p class="concluding">In this way, Mallard does not simply tell Stella that lightness is valuable — it teaches her, from early childhood, that a lighter self is a safer and more acceptable self, laying the psychological groundwork for the choice that she will eventually make.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paragraph 4 -->
+    <div class="para-block">
+      <div class="para-head">
+        <div>
+          <span class="mono">Paragraph 4</span><br>
+          <h3>Subtopic Three — Passing as Logical, Not Betrayal</h3>
+        </div>
+        <span class="chev">+</span>
+      </div>
+      <div class="para-body">
+        <div class="para-inner">
+          <p class="topic-sentence">As a result, when Stella eventually passes as white, she is not betraying the values that Mallard raises her with — she is simply carrying them to their logical conclusion to escape systemic oppression.</p>
+          <ul class="evidence-list">
+            <li><b>Novel evidence:</b> When the town learns about the twins, residents conclude that "Playing white to get ahead was just good sense," while Desiree's marriage to a dark-skinned man is treated as the greater disgrace (Bennett 52).</li>
+            <li><b>Novel evidence:</b> When Stella gets her clerical job in New Orleans by letting her employer assume she's white, the narrator observes "All there was to being white was acting like you were" (Bennett 64).</li>
+            <li><b>Secondary source:</b> Adaha and Azon argue, drawing on Fanon, that passing requires wearing a psychological "mask" that eventually becomes inseparable from one's identity (Adaha and Azon 105).</li>
+          </ul>
+          <span class="source-tag">Adaha &amp; Azon + Morgado — the mask, and breaking from the "tragic mulatta" trope</span>
+          <p class="concluding">Ultimately, then, Stella's passing follows the exact script Mallard already writes for her, which is why the town condemns Desiree's marriage far more harshly than it ever condemns Stella's disappearance into whiteness.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conclusion -->
+    <div class="para-block">
+      <div class="para-head">
+        <div>
+          <span class="mono">Paragraph 5</span><br>
+          <h3>Conclusion</h3>
+        </div>
+        <span class="chev">+</span>
+      </div>
+      <div class="para-body">
+        <div class="para-inner">
+          <p style="margin:0;">Ultimately, in <i>The Vanishing Half</i>, Brit Bennett constructs Mallard as a town defined by generational colorism to demonstrate that Stella's decision to pass as white is not a rejection of her community, but the inevitable result of the values it instilled in her. From its foundation, Mallard embeds institutionalized racism into its identity by transforming proximity to white privilege into a measure of social worth. Growing up within this hierarchy teaches Stella that safety and opportunity depend on suppressing her authentic identity, psychologically fracturing her through daily microaggressions long before she ever leaves home. Therefore, when Stella assumes a white identity, she does not abandon Mallard's values; she carries them to their most extreme conclusion. By refusing to paint Stella as a simple villain, Bennett redirects criticism away from the individual and toward the systemic oppression that made such a choice appear necessary. The novel ultimately reveals that when society teaches marginalized people to measure their value through whiteness, the creation of a false identity becomes not an act of betrayal, but a consequence of survival.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SOURCES ========== -->
+  <section class="page" id="sources">
+    <div class="page-head">
+      <p class="eyebrow">MLA Format</p>
+      <h2>Works Cited</h2>
+      <p class="sub">One primary source, two secondary sources on colorism and passing.</p>
+    </div>
+
+    <div class="works-cited">
+      <p class="citation">Adaha, Francois Kodjo, and Senakpon Adelphe Fortune Azon. "The Symbolic Role of the Elevator and Identity Crisis of Colorism in <i>The Vanishing Half</i> and <i>Passing</i>." <i>International Journal of Literature and Arts</i>, vol. 13, no. 5, 2025, pp. 104–113.</p>
+      <p class="citation">Bennett, Brit. <i>The Vanishing Half</i>. Riverhead Books, 2020.</p>
+      <p class="citation">Morgado, Mónica García. "Colorism, Passing for White, and Intertextuality in Brit Bennett's <i>The Vanishing Half</i>: Rewriting African American Women's Literary Tradition." <i>Babel–AFIAL: Aspectos de Filoloxía Inglesa e Alemá</i>, no. 31, 2022, pp. 73–96.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ISP Essay Site — <i>The Vanishing Half</i> · Built as a test run for the assignment
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.nav-btn, .nav-card');
+  const pages = document.querySelectorAll('.page');
+
+  function showPage(id){
+    pages.forEach(p => p.classList.toggle('active', p.id === id));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => showPage(btn.dataset.page));
+  });
+
+  // Accordion behaviour for paragraph blocks
+  document.querySelectorAll('.para-head').forEach(head => {
+    head.addEventListener('click', () => {
+      head.parentElement.classList.toggle('open');
+    });
+  });
+  // Open the first paragraph by default
+  document.querySelector('.para-block').classList.add('open');
+
+  // Audio play / pause button
+  const audioEl = document.getElementById('narrationAudio');
+  const audioBtn = document.getElementById('audioBtn');
+  const audioIcon = document.getElementById('audioIcon');
+  const audioLabel = document.getElementById('audioLabel');
+
+  audioBtn.addEventListener('click', () => {
+    if (audioEl.paused) {
+      audioEl.play();
+    } else {
+      audioEl.pause();
+    }
+  });
+
+  audioEl.addEventListener('play', () => {
+    audioIcon.innerHTML = '&#10073;&#10073;'; // pause icon
+    audioLabel.textContent = 'Pause audio';
+  });
+
+  audioEl.addEventListener('pause', () => {
+    audioIcon.innerHTML = '&#9658;'; // play icon
+    audioLabel.textContent = 'Play audio';
+  });
+
+  audioEl.addEventListener('ended', () => {
+    audioIcon.innerHTML = '&#9658;';
+    audioLabel.textContent = 'Play audio';
+  });
+
+  audioEl.addEventListener('error', () => {
+    audioLabel.textContent = 'Audio not found';
+  });
+</script>
+
+</body>
+</html>
